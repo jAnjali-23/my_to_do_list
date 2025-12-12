@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple To-Do List</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef3f7;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 420px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .input-row {
+        display: flex;
+        gap: 10px;
+    }
+    input, button {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    input {
+        flex: 1;
+    }
+
+    button {
+        background: #4CAF50;
+        color: white;
+        cursor: pointer;
+        border: none;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    ul {
+        margin-top: 20px;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: #f7f9fa;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border-left: 5px solid #4CAF50;
+    }
+
+    .done {
+        text-decoration: line-through;
+        color: gray;
+    }
+
+    .small {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .delete {
+        background: #e63946;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+    }
+
+    .delete:hover {
+        background: #c62828;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2> To-Do List </h2>
+
+    <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Enter your task">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+
+<script>
+    function addTask() {
+        let taskText = document.getElementById("taskInput").value.trim();
+        if (taskText === "") {
+            alert("Please write a task.");
+            return;
+        }
+
+        let ul = document.getElementById("taskList");
+
+        let li = document.createElement("li");
+
+        let span = document.createElement("span");
+        span.textContent = taskText;
+
+        span.onclick = function () {
+            span.classList.toggle("done");
+        };
+
+        let delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.className = "delete";
+
+        delBtn.onclick = function () {
+            li.remove();
+        };
+
+        li.appendChild(span);
+        li.appendChild(delBtn);
+
+        ul.appendChild(li);
+
+        document.getElementById("taskInput").value = "";
+    }
+</script>
+
+</body>
+</html>
